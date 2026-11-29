@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
 source("R/functions.R")
 
 season <- most_recent_season()
-n_sims <- 10000
+n_sims <- 25000
 p      <- read_params("params.csv")
 
 games <- build_games(2015:season) |> add_epa_pts(p)
