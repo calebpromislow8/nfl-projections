@@ -48,7 +48,7 @@ current       <- most_recent_season()
 seasons       <- 2015:current
 train_seasons <- 2017:2022   # 2015-16 are rating warm-up
 test_seasons  <- 2023:2025
-n_sims        <- 10000
+n_sims        <- 25000
 export_sheets <- FALSE       # TRUE to also write the dashboard tabs from this report
 
 # Table styling
