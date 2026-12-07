@@ -48,7 +48,7 @@ current       <- most_recent_season()
 seasons       <- 2015:current
 train_seasons <- 2017:2022   # 2015-16 are rating warm-up
 test_seasons  <- 2023:2025
-n_sims        <- 25000
+n_sims        <- 10000
 export_sheets <- FALSE       # TRUE to also write the dashboard tabs from this report
 
 # Table styling
@@ -240,9 +240,11 @@ expected score plus normal noise (sd = `sd_margin` / √2, so the margin has sd
 streak carries into later weeks. Before the final week, each simulation checks
 which teams are locked and decides which of them rest their starters.
 
-Standings use simplified tiebreakers: win %, then division record (for division
-titles) or conference record (for wild cards), then random. The NFL also uses
-head-to-head, common games and strength of victory, which this skips.
+Ties in the standings follow the NFL's main tiebreakers: division titles go to the
+best head-to-head record among the tied teams, then division record, then conference
+record. Wild cards apply the division tiebreaker first, then head-to-head for two-team
+ties across divisions, then conference record. Common games and strength of victory
+are not modeled; anything still tied after these steps is decided at random.
 
 ```{r simulate}
 set.seed(2026)
@@ -467,6 +469,7 @@ bubble |>
 |---|---|---|
 | Kept | Backup QB penalty | About 4 points of margin; cut the late-season gap to Vegas in half |
 | Kept | Backup flag based on the last 4 games | New permanent starters stop counting as backups; better log loss on train and test |
+| Kept | Head-to-head tiebreakers (simulation only) | Matches the NFL's first tiebreaker for division titles and two-team wild card ties |
 | Kept | Resting starters (simulation only) | Locked playoff teams rest their QB in the final week at the historical rate |
 | Kept | Wind | About −0.26 total points per mph |
 | Rejected | Rest days, division games, dome, temperature | No effect |
